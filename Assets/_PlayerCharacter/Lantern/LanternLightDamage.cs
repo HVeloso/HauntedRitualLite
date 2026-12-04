@@ -6,7 +6,7 @@ public class LanternLightDamage : MonoBehaviour
 {
     [SerializeField] private string _targetTag;
     [Space]
-    [SerializeField, Min(0f)] private CharacterAttributes _playerAttributes;
+    [SerializeField] private CharacterAttributes _playerAttributes;
 
     private readonly Dictionary<CharacterAttributes, IEffect> _affectedChars = new();
 
