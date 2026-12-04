@@ -9,7 +9,7 @@ public class StandartNumericAttribute : IAttribute
     public float Value
     {
         get { return _totalValue; }
-        set
+        private set
         {
             _totalValue = value;
             ValueChanged?.Invoke(_totalValue);

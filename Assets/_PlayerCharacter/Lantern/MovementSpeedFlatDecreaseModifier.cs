@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class MovementSpeedFlatSlowEffect : IAttributeModifier
+public class MovementSpeedFlatDecreaseModifier : IAttributeModifier
 {
     private readonly float _slowValue;
 
-    public MovementSpeedFlatSlowEffect(float slowValue)
+    public MovementSpeedFlatDecreaseModifier(float slowValue)
     {
         _slowValue = Mathf.Abs(slowValue);
     }

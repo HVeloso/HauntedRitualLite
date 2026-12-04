@@ -25,9 +25,8 @@ public class LanternLightDamage : MonoBehaviour
     {
         if (!collision.CompareTag(_targetTag)) return;
         if (!collision.TryGetComponent(out CharacterAttributes attributes)) return;
-
         if (!_affectedChars.ContainsKey(attributes)) return;
-            
+
         attributes.UnregisterEffect(_affectedChars[attributes]);
         _affectedChars.Remove(attributes);
     }

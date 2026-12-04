@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class LightExposureEffect : IEffect
 {
@@ -29,7 +30,11 @@ public class LightExposureEffect : IEffect
         while (true)
         {
             yield return new WaitForSeconds(_owner.AttackSpeed.Value);
-            _target.Health.DecreaseValue(_owner.Damage.Value);
+            
+            float damage = _owner.Damage.Value;
+            Debug.Log($"Dmg.: {damage}");
+
+            _target.Health.DecreaseValue(damage);
         }
     }
 }

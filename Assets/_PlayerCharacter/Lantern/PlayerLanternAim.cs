@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerLanternAim : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float _speed;
+    [SerializeField, Min(0f)] private float _aimSpeed;
     [SerializeField] private Transform _lanternPivot;
 
     private Quaternion _targetRotation = Quaternion.identity;
@@ -33,7 +33,7 @@ public class PlayerLanternAim : MonoBehaviour
     private void Update()
     {
         if (_interpolation >= 1f) return;
-        _interpolation += Time.deltaTime * _speed;
+        _interpolation += Time.deltaTime * _aimSpeed;
 
         _lanternPivot.rotation = Quaternion.Lerp(
             _lanternPivot.rotation, 

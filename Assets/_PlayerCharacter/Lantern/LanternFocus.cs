@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 public class LanternFocus : MonoBehaviour
 {
     [Header("Effects")]
+    [SerializeField, Min(0f)] private float _damageBuffWhenFocus;
+    [SerializeField, Min(0f)] private float _attackSpeedBuffWhenFocus;
     [SerializeField, Min(0f)] private float _slowWhenFocus;
 
     [Header("Animation Parameters")]
@@ -17,13 +19,17 @@ public class LanternFocus : MonoBehaviour
 
     // Character Attributes
     private CharacterAttributes _playerAttributes;
-    
+
+    // Animation
+    private float _initialWitdh;
     private float _targetWitdh;
     private float _interpolation = 1f;
 
     private PlayerInputActions _playerInput;
 
-    private IAttributeModifier _slowEffect;
+    private IAttributeModifier _damageModifier;
+    private IAttributeModifier _attackSpeedModifier;
+    private IAttributeModifier _slowModifier;
 
     [Inject]
     private void Constructor(IPlayerInputManager inputManager)
@@ -34,7 +40,9 @@ public class LanternFocus : MonoBehaviour
     private void Awake()
     {
         _playerAttributes = GetComponent<CharacterAttributes>();
-        _slowEffect = new MovementSpeedFlatSlowEffect(_slowWhenFocus);
+        _damageModifier = new DamagePercentageIncreaseModifier(_damageBuffWhenFocus);
+        _attackSpeedModifier = new AttackSpeedFlatIncreaseModifier(_attackSpeedBuffWhenFocus);
+        _slowModifier = new MovementSpeedFlatDecreaseModifier(_slowWhenFocus);
     }
 
     private void Start()
@@ -61,7 +69,7 @@ public class LanternFocus : MonoBehaviour
         _interpolation += Time.deltaTime / _animationDuration;
 
         float scale = Mathf.Lerp(
-            _lanternLight.localScale.x,
+            _initialWitdh,
             _targetWitdh,
             _interpolation);
 
@@ -72,12 +80,18 @@ public class LanternFocus : MonoBehaviour
     {
         if (context.ReadValueAsButton())
         {
-            _playerAttributes.MovementSpeed.RegisterMod(_slowEffect);
+            _playerAttributes.MovementSpeed.RegisterMod(_slowModifier);
+            _playerAttributes.Damage.RegisterMod(_damageModifier);
+            _playerAttributes.AttackSpeed.RegisterMod(_attackSpeedModifier);
+            _initialWitdh = _largeWidth;
             _targetWitdh = _smallWidth;
         }
         else
         {
-            _playerAttributes.MovementSpeed.UnregisterMod(_slowEffect);
+            _playerAttributes.MovementSpeed.UnregisterMod(_slowModifier);
+            _playerAttributes.Damage.UnregisterMod(_damageModifier);
+            _playerAttributes.AttackSpeed.UnregisterMod(_attackSpeedModifier);
+            _initialWitdh = _smallWidth;
             _targetWitdh = _largeWidth;
         }
 

@@ -3,8 +3,14 @@ using TMPro;
 
 public class HealthPrinter : MonoBehaviour
 {
+    [SerializeField] private CharacterAttributesData _attributesData;
     [SerializeField] private CharacterAttributes _attributes;
     [SerializeField] private TextMeshPro _textMesh;
+
+    private void Awake()
+    {
+        _textMesh.text = _attributes.Health.Value.ToString("00.00");
+    }
 
     private void OnEnable()
     {
@@ -18,9 +24,9 @@ public class HealthPrinter : MonoBehaviour
 
     private void OnValueChanged(float value)
     {
-        if (value < 0f)
-            _attributes.Health.IncreaseValue(3f);
+        if (value <= 0f)
+            _attributes.Health.IncreaseValue(_attributesData.Health);
 
-        _textMesh.text = value.ToString();
+        _textMesh.text = value.ToString("00.00");
     }
 }

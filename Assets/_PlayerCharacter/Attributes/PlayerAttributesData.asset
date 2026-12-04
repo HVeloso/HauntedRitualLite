@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _health: 3
   _movementSpeed: 5
-  _damage: 3
-  _attackSpeed: 1.2
+  _damage: 1
+  _attackSpeed: 1
