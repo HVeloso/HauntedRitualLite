@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterAttributes))]
 public class LanternFocus : MonoBehaviour
 {
-    [Header("Effects")]
+    [Header("Modifiers")]
     [SerializeField, Min(0f)] private float _damageBuffWhenFocus;
     [SerializeField, Min(0f)] private float _attackSpeedBuffWhenFocus;
     [SerializeField, Min(0f)] private float _slowWhenFocus;
@@ -40,6 +40,7 @@ public class LanternFocus : MonoBehaviour
     private void Awake()
     {
         _playerAttributes = GetComponent<CharacterAttributes>();
+
         _damageModifier = new DamagePercentageIncreaseModifier(_damageBuffWhenFocus);
         _attackSpeedModifier = new AttackSpeedFlatIncreaseModifier(_attackSpeedBuffWhenFocus);
         _slowModifier = new MovementSpeedFlatDecreaseModifier(_slowWhenFocus);
@@ -83,6 +84,7 @@ public class LanternFocus : MonoBehaviour
             _playerAttributes.MovementSpeed.RegisterMod(_slowModifier);
             _playerAttributes.Damage.RegisterMod(_damageModifier);
             _playerAttributes.AttackSpeed.RegisterMod(_attackSpeedModifier);
+
             _initialWitdh = _largeWidth;
             _targetWitdh = _smallWidth;
         }
@@ -91,6 +93,7 @@ public class LanternFocus : MonoBehaviour
             _playerAttributes.MovementSpeed.UnregisterMod(_slowModifier);
             _playerAttributes.Damage.UnregisterMod(_damageModifier);
             _playerAttributes.AttackSpeed.UnregisterMod(_attackSpeedModifier);
+
             _initialWitdh = _smallWidth;
             _targetWitdh = _largeWidth;
         }

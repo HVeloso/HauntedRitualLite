@@ -29,7 +29,6 @@ public class StandartNumericAttribute : IAttribute
     public void DecreaseValue(float value)
     {
         value = Mathf.Abs(value);
-
         _baseValue = Mathf.Max(0f, _baseValue - value);
         UpdateValue();
     }
@@ -37,7 +36,6 @@ public class StandartNumericAttribute : IAttribute
     public void IncreaseValue(float value)
     {
         value = Mathf.Abs(value);
-
         _baseValue += value;
         UpdateValue();
     }
@@ -51,7 +49,6 @@ public class StandartNumericAttribute : IAttribute
     public void UnregisterMod(IAttributeModifier modifier)
     {
         if (!_modifiers.Contains(modifier)) return;
-
         _modifiers.Remove(modifier);
         UpdateValue();
     }
