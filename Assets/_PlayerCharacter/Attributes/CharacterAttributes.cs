@@ -11,7 +11,7 @@ public class CharacterAttributes : MonoBehaviour
     public IAttribute Damage { get; private set; }
     public IAttribute AttackSpeed { get; private set; }
 
-    private List<IEffect> _effects; // Tá errado isso aqui
+    private List<IEffect> _effects;
 
     private void Awake()
     {
@@ -31,12 +31,15 @@ public class CharacterAttributes : MonoBehaviour
     public void RegisterEffect(IEffect effect)
     {
         _effects.Add(effect);
+        effect.StartEffect();
     }
 
-    public void UnRegisterEffect(IEffect effect)
+    public void UnregisterEffect(IEffect effect)
     {
-        if (_effects.Contains(effect))
-            _effects.Remove(effect);
+        if (!_effects.Contains(effect)) return;
+
+        _effects.Remove(effect);
+        effect.StopEffect();
     }
 
     // TELL, DON'T ASK. — Think about it.
