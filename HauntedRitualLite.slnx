@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Reflex.csproj" />
+  <Project Path="Reflex.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Reflex.Editor.DefineSymbolsManagement.csproj" />
+  <Project Path="AYellowpaper.SerializeInterfaces.Editor.csproj" />
+  <Project Path="AYellowpaper.SerializeInterfaces.csproj" />
+</Solution>

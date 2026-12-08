@@ -1,48 +1,61 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class GhostFollowBehaviour : MonoBehaviour
+public class GhostFollowBehaviour : IGhostState
 {
-    [SerializeField] protected Transform _target;
-    [Space]
-    [SerializeField, Min(0f)] protected float _acceleration;
-    [Space]
-    [SerializeField, Min(0f)] protected float _topSpeed;
-    [SerializeField, Min(0f)] protected float _starterSpeed;
+    private const float ATTACK_RANGE = 2.5f;
 
-    protected Rigidbody2D _rigidbody;
-    protected float _currentSpeed;
+    private readonly GhostStateMachine _stateMachine;
 
-    protected void Awake()
+    public GhostFollowBehaviour(GhostStateMachine context)
     {
-        _rigidbody = GetComponent<Rigidbody2D>();
-        _currentSpeed = _starterSpeed;
+        _stateMachine = context;
     }
 
-    protected void FixedUpdate()
+    public void FixedUpdate()
     {
-        UpdateCurrentSpeed();
         UpdateGhostVelocity();
+
+        if (CheckPlayerProximity())
+            ChangeState();
     }
 
-    protected void UpdateCurrentSpeed()
+    private void UpdateGhostVelocity()
     {
-        if (Mathf.Approximately(_currentSpeed, _topSpeed)) return;
+        Vector2 direction = GetMovementDirection();
+        Vector2 velocity = GetMovementVelocity(direction);
 
-        _currentSpeed += _acceleration * Time.fixedDeltaTime;
-        _currentSpeed = Mathf.Min(_currentSpeed, _topSpeed);
+        _stateMachine.GhostRigidbody2D.linearVelocity = velocity;
     }
 
-    protected void UpdateGhostVelocity()
+    private Vector2 GetMovementDirection()
     {
-        Vector2 direction = (GetTargetPosition() - transform.position).normalized;
-        Vector2 velocity = direction * _currentSpeed;
+        Vector2 direction = 
+            _stateMachine.TargetTransform.position - _stateMachine.GhostTransform.position;
 
-        _rigidbody.linearVelocity = velocity;
+        return direction.normalized;
     }
 
-    protected virtual Vector3 GetTargetPosition()
+    private Vector2 GetMovementVelocity(Vector2 direction)
     {
-        return _target.position;
+        return direction * _stateMachine.GhostAttributes.MovementSpeed.Value;
     }
+
+    private bool CheckPlayerProximity()
+    {
+        float distance = Vector3.Distance(
+            _stateMachine.GhostTransform.position,
+            _stateMachine.TargetTransform.position);
+
+        return distance <= ATTACK_RANGE;
+    }
+
+    public void ChangeState()
+    {
+        _stateMachine.SetState(new GhostDashBehaviour(_stateMachine));
+    }
+
+    /* UMA PORRA DE PONTOS EM TODOS OS LUGARES!!!!!!!!!!!
+     * DIMINUIR A QUANTIDADE DE PONTOS POR LINHA.
+     */
 }
