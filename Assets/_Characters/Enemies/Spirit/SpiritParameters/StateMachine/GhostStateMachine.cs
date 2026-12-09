@@ -7,12 +7,14 @@ public class GhostStateMachine : MonoBehaviour
     [Space]
     [SerializeField] private CharacterAttributes _ghostAttributes;
     [Space]
-    [SerializeField] private SpiritGhostDeccelerationParameters _deccelerationParameters;
-    [SerializeField] private SpiritGhostDashParameters _dashParameters;
+    [SerializeField] private SpiritAccelerationParameters _accelerationParameters;
+    [SerializeField] private SpiritIdleParameters _deccelerationParameters;
+    [SerializeField] private SpiritDashParameters _dashParameters;
 
     public CharacterAttributes GhostAttributes => _ghostAttributes;
-    public SpiritGhostDeccelerationParameters DeccelerationParameters => _deccelerationParameters;
-    public SpiritGhostDashParameters DashParameters => _dashParameters;
+    public SpiritAccelerationParameters AccelerationParameters => _accelerationParameters;
+    public SpiritIdleParameters DeccelerationParameters => _deccelerationParameters;
+    public SpiritDashParameters DashParameters => _dashParameters;
 
     public Rigidbody2D GhostRigidbody2D { get; private set; }
     public Transform GhostTransform => transform;
@@ -27,7 +29,7 @@ public class GhostStateMachine : MonoBehaviour
 
     private void Start()
     {
-        SetState(new GhostFollowBehaviour(this));
+        SetState(new SpiritChasingBehaviour(this));
     }
 
     private void FixedUpdate()

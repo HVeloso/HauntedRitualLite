@@ -1,24 +1,24 @@
+
 Comportamento do Spirit
 
 	Comportamento Base: - - - OK
-Andar até o jogador. - - - OK
-	Quando estiver perto. - - - OK
-Dar dash na direção do jogador. - - - OK
-Entrar em estado de descanso. - - - OK
+Andar até o jogador. - ok
+	Quando estiver perto. - ok
+Dar dash na direção do jogador. - ok
+Entrar em estado de descanso. - ok
 ...Andar até o jogador...
 
 	Melhorias internas:
-Dados dos comportamentos passados por SO ao invés de consts. - - - OK
+Dados dos comportamentos passados por SO ao invés de consts. - ok
 Pegar o transform do jogador por um 'Manager', 'Singleton' ou alguma outra coisa.
-Usar coroutine para lidar com tempo (ou não).
 
-	Comportamento Melhorado:
-Andar até o jogador. - - - OK
-	(Até x de distância) - - - OK
-Preparar ataque.
-	(Parar por x milissegundos)
-Dar dash na direção do jogador. - - - OK
+	Comportamento Melhorado: - - - OK
+Andar até o jogador. - ok
+	(Até x de distância) - ok
+Preparar ataque. - ok
+	(Parar por x milissegundos) - ok
+Dar dash na direção do jogador. - ok
 	(Curva levemente na direção do jogador durante o dash)
-Entra em estado de descanso. - - - OK
-	(Desacelera levemente o fantasma)
+Entra em estado de descanso. - ok
+	(Desacelera levemente o fantasma). - ok
 ...Andar até o jogador...

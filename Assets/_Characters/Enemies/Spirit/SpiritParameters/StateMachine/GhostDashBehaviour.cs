@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GhostDashBehaviour : IGhostState
@@ -6,8 +7,11 @@ public class GhostDashBehaviour : IGhostState
     private readonly GhostStateMachine _stateMachine;
 
     // Parameters
-    private readonly SpiritGhostDashParameters _dashParameters;
-    private float _timer;
+    private readonly SpiritDashParameters _dashParameters;
+
+    // Dash Parameters
+    private readonly Coroutine _dashCoroutine;
+    private Vector3 _targetPosition;
 
     // Physics
     private readonly Rigidbody2D _ghostRigidbody2D;
@@ -17,36 +21,46 @@ public class GhostDashBehaviour : IGhostState
     // Constructor
     public GhostDashBehaviour(GhostStateMachine context)
     {
+        // Context & Parameters
         _stateMachine = context;
         _dashParameters = context.DashParameters;
-        _timer = _dashParameters.DashDuration;
 
+        // Physics
         _ghostRigidbody2D = context.GhostRigidbody2D;
         _ghostTransform = context.GhostTransform;
         _playerTransform = context.PlayerTransform;
 
-        StartGhostDash();
+        // Dash Parameters
+        _targetPosition = _playerTransform.position;
+
+        // Behaviour
+        _dashCoroutine = _stateMachine.StartCoroutine(DashBehaviour());
     }
 
     // Interface Functions
-    public void FixedUpdate()
-    {
-        _timer -= Time.fixedDeltaTime;
-        if (_timer <= 0)
-            ChangeState();
-    }
+    public void FixedUpdate() { }
 
     public void ChangeState()
     {
+        _stateMachine.StopCoroutine(_dashCoroutine);
         _stateMachine.SetState(new GhostDeccelerationBehaviour(_stateMachine));
     }
 
     // Dash Functions
-    private void StartGhostDash()
+    private IEnumerator DashBehaviour()
     {
-        Vector2 dashDirection = 
-            _playerTransform.position - _ghostTransform.position;
+        _ghostRigidbody2D.linearVelocity = Vector2.zero;
+        yield return new WaitForSeconds(_dashParameters.PrepareTime);
 
+        StartDash();
+        yield return new WaitForSeconds(_dashParameters.DashDuration);
+
+        ChangeState();
+    }
+
+    private void StartDash()
+    {
+        Vector2 dashDirection = _targetPosition - _ghostTransform.position;
         _ghostRigidbody2D.linearVelocity = dashDirection * _dashParameters.DashSpeed;
     }
 }
