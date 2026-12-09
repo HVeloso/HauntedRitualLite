@@ -1,10 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-public class GhostDeccelerationBehaviour : IGhostState
+public class SpiritDeccelerationState : IGhostState
 {
     // Context
-    private readonly GhostStateMachine _stateMachine;
+    private readonly SpiritStateMachine _stateMachine;
 
     // Parameters
     private readonly SpiritIdleParameters _deccelerationParameters;
@@ -23,7 +23,7 @@ public class GhostDeccelerationBehaviour : IGhostState
     private readonly Vector2 _lastMovementDirection;
 
     // Constructor
-    public GhostDeccelerationBehaviour(GhostStateMachine context)
+    public SpiritDeccelerationState(SpiritStateMachine context)
     {
         // Context & Parameters
         _stateMachine = context;
@@ -52,7 +52,7 @@ public class GhostDeccelerationBehaviour : IGhostState
     public void ChangeState()
     {
         _stateMachine.StopCoroutine(_deccelerationBehaviour);
-        _stateMachine.SetState(new SpiritChasingBehaviour(_stateMachine));
+        _stateMachine.SetState(new SpiritChasingState(_stateMachine));
     }
 
     // Movement Functions

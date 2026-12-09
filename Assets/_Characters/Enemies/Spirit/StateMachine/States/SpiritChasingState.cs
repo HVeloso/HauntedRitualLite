@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class SpiritChasingBehaviour : IGhostState
+public class SpiritChasingState : IGhostState
 {
     // Context
-    private readonly GhostStateMachine _stateMachine;
+    private readonly SpiritStateMachine _stateMachine;
 
     // Parameters
     private readonly SpiritAccelerationParameters _accelerationParameters;
@@ -21,7 +21,7 @@ public class SpiritChasingBehaviour : IGhostState
     private readonly VariableVelocityTool _velocityTool;
 
     // Initialization
-    public SpiritChasingBehaviour(GhostStateMachine context)
+    public SpiritChasingState(SpiritStateMachine context)
     {
         // Context & Parameters
         _stateMachine = context;
@@ -55,7 +55,7 @@ public class SpiritChasingBehaviour : IGhostState
 
     public void ChangeState()
     {
-        _stateMachine.SetState(new GhostDashBehaviour(_stateMachine));
+        _stateMachine.SetState(new SpiritDashState(_stateMachine));
     }
 
     // Proximity Check

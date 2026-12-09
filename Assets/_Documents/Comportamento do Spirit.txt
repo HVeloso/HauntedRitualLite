@@ -18,7 +18,6 @@ Andar até o jogador. - ok
 Preparar ataque. - ok
 	(Parar por x milissegundos) - ok
 Dar dash na direção do jogador. - ok
-	(Curva levemente na direção do jogador durante o dash)
 Entra em estado de descanso. - ok
 	(Desacelera levemente o fantasma). - ok
 ...Andar até o jogador...

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class GhostStateMachine : MonoBehaviour
+public class SpiritStateMachine : MonoBehaviour
 {
     [SerializeField] private Transform _playerTransform;
     [Space]
@@ -29,7 +29,7 @@ public class GhostStateMachine : MonoBehaviour
 
     private void Start()
     {
-        SetState(new SpiritChasingBehaviour(this));
+        SetState(new SpiritChasingState(this));
     }
 
     private void FixedUpdate()

@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 136313029338314165}
   - component: {fileID: 3731111838625715721}
   m_Layer: 0
-  m_Name: Spirit_Prefab
+  m_Name: Dummy_Spirit_Prefab
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

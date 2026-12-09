@@ -9,11 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2621378a2cfc1ba48af8c4ff3c831d69, type: 3}
-  m_Name: SpiritAttributes
+  m_Script: {fileID: 11500000, guid: 62ab437e9dac40f4e828e963935290dd, type: 3}
+  m_Name: DummySpiritAccelerationParameters
   m_EditorClassIdentifier: 
-  _health: 0
-  _movementSpeed: 2
-  _damage: 0
-  _attackSpeed: 0
-  _attackRange: 4
+  _accelerationDuration: 0.3

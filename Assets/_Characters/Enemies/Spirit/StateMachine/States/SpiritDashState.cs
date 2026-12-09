@@ -1,10 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-public class GhostDashBehaviour : IGhostState
+public class SpiritDashState : IGhostState
 {
     // Context
-    private readonly GhostStateMachine _stateMachine;
+    private readonly SpiritStateMachine _stateMachine;
 
     // Parameters
     private readonly SpiritDashParameters _dashParameters;
@@ -19,7 +19,7 @@ public class GhostDashBehaviour : IGhostState
     private readonly Transform _playerTransform;
 
     // Constructor
-    public GhostDashBehaviour(GhostStateMachine context)
+    public SpiritDashState(SpiritStateMachine context)
     {
         // Context & Parameters
         _stateMachine = context;
@@ -43,7 +43,7 @@ public class GhostDashBehaviour : IGhostState
     public void ChangeState()
     {
         _stateMachine.StopCoroutine(_dashCoroutine);
-        _stateMachine.SetState(new GhostDeccelerationBehaviour(_stateMachine));
+        _stateMachine.SetState(new SpiritDeccelerationState(_stateMachine));
     }
 
     // Dash Functions
