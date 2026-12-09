@@ -333,7 +333,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5019608}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -354,8 +354,8 @@ GameObject:
   - component: {fileID: 709460158}
   - component: {fileID: 709460157}
   - component: {fileID: 709460159}
-  - component: {fileID: 709460161}
   - component: {fileID: 709460160}
+  - component: {fileID: 709460161}
   m_Layer: 0
   m_Name: BasicEnemyFollower
   m_TagString: Enemy
@@ -477,8 +477,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7fea6427ff54ef43ac5622fb164b44a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _playerTransform: {fileID: 1163227528}
   _ghostAttributes: {fileID: 709460160}
-  _target: {fileID: 1163227528}
+  _deccelerationParameters: {fileID: 11400000, guid: 73477de91e783a942abbe7a872c6d200, type: 2}
+  _dashParameters: {fileID: 11400000, guid: eacfb00e030d7d648a3770b33b995fe4, type: 2}
 --- !u!4 &1163227528 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9142281708902391010, guid: 5eb0aaca03866c649a6f12eb71984b0a, type: 3}
@@ -492,10 +494,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3523399529866752326, guid: 5eb0aaca03866c649a6f12eb71984b0a, type: 3}
+      propertyPath: _teleportRange
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4857194261354294388, guid: 5eb0aaca03866c649a6f12eb71984b0a, type: 3}
       propertyPath: m_Name
       value: PlayerDummy
       objectReference: {fileID: 0}
+    - target: {fileID: 7485458608663315947, guid: 5eb0aaca03866c649a6f12eb71984b0a, type: 3}
+      propertyPath: _attributesData
+      value: 
+      objectReference: {fileID: 11400000, guid: fd00b1cb250900d458bfaa04665005cc, type: 2}
     - target: {fileID: 8731403577702093311, guid: 5eb0aaca03866c649a6f12eb71984b0a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [DefaultExecutionOrder(-1)]
 public class CharacterAttributes : MonoBehaviour
@@ -12,6 +11,7 @@ public class CharacterAttributes : MonoBehaviour
     public IAttribute MovementSpeed { get; private set; }
     public IAttribute Damage { get; private set; }
     public IAttribute AttackSpeed { get; private set; }
+    public IAttribute AttackRange { get; private set; }
 
     private Dictionary<Type, IEffect> _effects;
 
@@ -28,6 +28,7 @@ public class CharacterAttributes : MonoBehaviour
         MovementSpeed = new StandartNumericAttribute(_attributesData.MovementSpeed);
         Damage = new StandartNumericAttribute(_attributesData.Damage);
         AttackSpeed = new StandartNumericAttribute(_attributesData.AttackSpeed);
+        AttackRange = new StandartNumericAttribute(_attributesData.AttackRange);
     }
 
     public void RegisterEffect(IEffect effect)

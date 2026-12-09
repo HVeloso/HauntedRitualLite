@@ -97,8 +97,9 @@ GameObject:
   m_Component:
   - component: {fileID: 9142281708902391010}
   - component: {fileID: 4432818350266906117}
-  - component: {fileID: 3523399529866752326}
   - component: {fileID: 8838137265129800587}
+  - component: {fileID: 3523399529866752326}
+  - component: {fileID: 7485458608663315947}
   m_Layer: 0
   m_Name: PlayerDummy
   m_TagString: Untagged
@@ -168,21 +169,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &3523399529866752326
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4857194261354294388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76fa7a0dbee90354fb1017aed95ef195, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemyTag: Enemy
-  _teleportAnchor: {x: 0, y: 0}
-  _teleportRange: 4
 --- !u!50 &8838137265129800587
 Rigidbody2D:
   serializedVersion: 5
@@ -210,3 +196,32 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &3523399529866752326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4857194261354294388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76fa7a0dbee90354fb1017aed95ef195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyTag: Enemy
+  _allowMovement: 0
+  _teleportAnchor: {x: 0, y: 0}
+  _teleportRange: 4
+--- !u!114 &7485458608663315947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4857194261354294388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76dab436fb5d32540a1f2a6048751fd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attributesData: {fileID: 0}

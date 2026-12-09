@@ -2,20 +2,33 @@ using UnityEngine;
 
 public class GhostDashBehaviour : IGhostState
 {
-    private const float DASH_DURATION = 0.8f;
-    private const float DASH_SPEED = 3f;
-    
+    // Context
     private readonly GhostStateMachine _stateMachine;
+
+    // Parameters
+    private readonly SpiritGhostDashParameters _dashParameters;
     private float _timer;
 
+    // Physics
+    private readonly Rigidbody2D _ghostRigidbody2D;
+    private readonly Transform _ghostTransform;
+    private readonly Transform _playerTransform;
+
+    // Constructor
     public GhostDashBehaviour(GhostStateMachine context)
     {
         _stateMachine = context;
+        _dashParameters = context.DashParameters;
+        _timer = _dashParameters.DashDuration;
 
-        _timer = DASH_DURATION;
+        _ghostRigidbody2D = context.GhostRigidbody2D;
+        _ghostTransform = context.GhostTransform;
+        _playerTransform = context.PlayerTransform;
+
         StartGhostDash();
     }
 
+    // Interface Functions
     public void FixedUpdate()
     {
         _timer -= Time.fixedDeltaTime;
@@ -25,15 +38,15 @@ public class GhostDashBehaviour : IGhostState
 
     public void ChangeState()
     {
-        _stateMachine.GhostRigidbody2D.linearVelocity = Vector2.zero;
-        _stateMachine.SetState(new GhostIdleBehaviour(_stateMachine));
+        _stateMachine.SetState(new GhostDeccelerationBehaviour(_stateMachine));
     }
 
+    // Dash Functions
     private void StartGhostDash()
     {
         Vector2 dashDirection = 
-            _stateMachine.TargetTransform.position - _stateMachine.GhostTransform.position;
+            _playerTransform.position - _ghostTransform.position;
 
-        _stateMachine.GhostRigidbody2D.linearVelocity = dashDirection * DASH_SPEED;
+        _ghostRigidbody2D.linearVelocity = dashDirection * _dashParameters.DashSpeed;
     }
 }
