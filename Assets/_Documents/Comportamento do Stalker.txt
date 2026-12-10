@@ -1,0 +1,23 @@
+Comportamento do Stalker
+
+	Esquema dos estados:
+PredictChasingState:
+	Ir até um ponto X metros à frente da direção de movimento do jogador.
+ChasingState:
+	Ir até o jogador.
+RunningAwayState
+	Correr na direção oposto do jogador por X segundos.
+
+	Comportamento Base:
+Andar até um ponto futuro baseado na direção do movimento.
+	Quando estiver perto.
+Andar até o jogador.
+	Ao se afastar muito do jogador
+		... Voltar para o começo do comportamento...
+	Ao tocar no jogador.
+Correr para longe até uma distância X.
+	...Voltar para o começo do comportamento...
+
+	Dados adicionais:
+A velocidade do stalker se mantém constante durante ambos os estados de perseguição,
+mas durante a fuga sua velocidade aumenta muito.
