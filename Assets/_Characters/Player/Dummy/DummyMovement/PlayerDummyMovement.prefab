@@ -97,8 +97,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4471664314528620779}
   - {fileID: 2390364679917197473}
+  - {fileID: 4471664314528620779}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &8582179417354987465
@@ -199,6 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c0f04cf42c685e43b86cbb286362c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _aimSpeed: 0.1
   _lanternPivot: {fileID: 2390364679917197473}
   _walkPositions:
   - {fileID: 0}

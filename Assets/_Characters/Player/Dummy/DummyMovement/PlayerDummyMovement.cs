@@ -5,10 +5,13 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerDummyMovement : MonoBehaviour
 {
+    [SerializeField, Min(0f)] private float _aimSpeed;
     [SerializeField] private Transform _lanternPivot;
     [Space]
     [SerializeField] private List<Transform> _walkPositions;
     private int _walkCount = 0;
+    private Quaternion _targetRotation = Quaternion.identity;
+    private float _interpolation = 1f;
 
     private CharacterAttributes _attributes;
     private Rigidbody2D _rigidbody2D;
@@ -29,6 +32,8 @@ public class PlayerDummyMovement : MonoBehaviour
     {
         if (CheckTargetPosition())
             UpdateWalkPosition();
+
+        UpdateLanternAimPoint();
     }
 
     private void UpdateWalkPosition()
@@ -55,6 +60,18 @@ public class PlayerDummyMovement : MonoBehaviour
         Vector2 direction = _targetPosition - (Vector2)transform.position;
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        _lanternPivot.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
+        _targetRotation = Quaternion.Euler(0f, 0f, angle + 90f);
+        _interpolation = 0f;
+    }
+
+    private void UpdateLanternAimPoint()
+    {
+        if (_interpolation >= 1f) return;
+        _interpolation += Time.deltaTime * _aimSpeed;
+
+        _lanternPivot.rotation = Quaternion.Lerp(
+            _lanternPivot.rotation,
+            _targetRotation,
+            _interpolation);
     }
 }

@@ -155,8 +155,8 @@ Camera:
   m_GameObject: {fileID: 43663868}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.11764706, g: 0.11764706, b: 0.11764706, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -459,6 +459,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4972353490263933813, guid: 600e9f2c200165d4c8f60ee826c2ac20, type: 3}
+      propertyPath: m_Color.a
+      value: 0.1254902
+      objectReference: {fileID: 0}
     - target: {fileID: 8529121033167796960, guid: 600e9f2c200165d4c8f60ee826c2ac20, type: 3}
       propertyPath: m_Name
       value: Dummy_Spirit_Prefab
@@ -475,5 +479,5 @@ SceneRoots:
   - {fileID: 43663871}
   - {fileID: 225838671}
   - {fileID: 452439059}
-  - {fileID: 1787309041}
   - {fileID: 143052303}
+  - {fileID: 1787309041}

@@ -5,14 +5,18 @@ public class StalkerPredictChasingState : IGhostState
     // Context
     private readonly StalkerStateMachine _stateMachine;
 
+    // Parameters
+    private readonly StalkerPredictionParameters _predictionParameters;
+
     // Attributes
     private readonly IAttribute _movementSpeed;
-    private readonly IAttribute _attackRange;
 
     // Physics
     private readonly Rigidbody2D _ghostRigidbody2D;
     private readonly Transform _ghostTransform;
     private readonly Transform _playerTransform;
+
+    // Movement
     private Vector3 _playerPreviousPosition;
 
     // Initialization
@@ -21,25 +25,29 @@ public class StalkerPredictChasingState : IGhostState
         // Context & Parameters
         _stateMachine = context;
 
+        // Parameters
+        _predictionParameters = _stateMachine.PredictionParameters;
+
         // Attributes
         _movementSpeed = context.GhostAttributes.MovementSpeed;
-        _attackRange = context.GhostAttributes.AttackRange;
 
         // Physics
         _ghostRigidbody2D = context.GhostRigidbody2D;
         _ghostTransform = context.GhostTransform;
         _playerTransform = context.PlayerTransform;
 
+        // Movement
         _playerPreviousPosition = _playerTransform.position;
     }
-    
+
     // Interface Functions
     public void FixedUpdate()
     {
         Vector2 targetPosition = GetPredictionPosition();
         Vector2 direction = GetVelocityDirection(targetPosition);
 
-        _ghostRigidbody2D.linearVelocity = direction * _movementSpeed.Value;
+        float totalSpeed = _predictionParameters.AdditionalSpeed + _movementSpeed.Value;
+        _ghostRigidbody2D.linearVelocity = totalSpeed * direction;
 
         if (CheckPlayerProximity(targetPosition))
             ChangeState();
@@ -54,10 +62,10 @@ public class StalkerPredictChasingState : IGhostState
     private bool CheckPlayerProximity(Vector2 predictionPoint)
     {
         float playerDistance = Vector3.Distance(_playerTransform.position, _ghostTransform.position);
-        bool isPlayerTooClose = playerDistance <= 2;
+        bool isPlayerTooClose = playerDistance <= _predictionParameters.PlayerProximity;
 
         float predictionPointDistance = Vector3.Distance(predictionPoint, _ghostTransform.position);
-        bool isPredictionTooClose = predictionPointDistance <= 1f;
+        bool isPredictionTooClose = predictionPointDistance <= _predictionParameters.PredictionProximity;
 
         return isPlayerTooClose || isPredictionTooClose;
     }
@@ -68,7 +76,7 @@ public class StalkerPredictChasingState : IGhostState
         Vector2 targetMoveDirection = (_playerTransform.position - _playerPreviousPosition).normalized;
         _playerPreviousPosition = _playerTransform.position;
 
-        return (Vector2)_playerTransform.position + (targetMoveDirection * _attackRange.Value);
+        return (Vector2)_playerTransform.position + (targetMoveDirection * _predictionParameters.PredictionRange);
     }
 
     private Vector2 GetVelocityDirection(Vector2 targetPosition)

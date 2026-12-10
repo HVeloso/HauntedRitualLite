@@ -5,11 +5,16 @@ using Reflex.Attributes;
 [RequireComponent(typeof(CharacterAttributes))]
 public class StalkerStateMachine : MonoBehaviour
 {
+    [Header("State Parameters")]
+    [SerializeField] private StalkerPredictionParameters _predictionParameters;
+
     // Attributes
     private CharacterAttributes _ghostAttributes;
 
     // Properties
     public CharacterAttributes GhostAttributes => _ghostAttributes;
+    public StalkerPredictionParameters PredictionParameters => _predictionParameters;
+
 
     public Rigidbody2D GhostRigidbody2D { get; private set; }
     public Transform GhostTransform => transform;
