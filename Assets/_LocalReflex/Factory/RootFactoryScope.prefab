@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5850122684670493882}
   - component: {fileID: -4417512581444845689}
   m_Layer: 0
-  m_Name: RootScope
+  m_Name: RootFactoryScope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58,3 +58,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerInputs: {fileID: 1388226633477838429, guid: bbd591e78154bc6438d16d42852f6e9a, type: 3}
+  _playerReference: {fileID: 7583147594474220869, guid: 5f97c9dd2103e0645ae67aa986433f13, type: 3}

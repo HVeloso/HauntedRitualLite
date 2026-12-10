@@ -15,3 +15,4 @@ MonoBehaviour:
   _prepareTime: 0.5
   _dashDuration: 0.5
   _dashSpeed: 3.5
+  _dashLenght: 1.75

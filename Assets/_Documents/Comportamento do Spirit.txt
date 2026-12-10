@@ -8,9 +8,9 @@ Dar dash na direção do jogador. - ok
 Entrar em estado de descanso. - ok
 ...Andar até o jogador...
 
-	Melhorias internas:
+	Melhorias internas: - - - OK
 Dados dos comportamentos passados por SO ao invés de consts. - ok
-Pegar o transform do jogador por um 'Manager', 'Singleton' ou alguma outra coisa.
+Pegar o transform do jogador por um 'Manager', 'Singleton' ou alguma outra coisa. - ok
 
 	Comportamento Melhorado: - - - OK
 Andar até o jogador. - ok

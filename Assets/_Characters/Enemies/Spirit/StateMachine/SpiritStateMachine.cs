@@ -1,30 +1,42 @@
+using Reflex.Attributes;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(CharacterAttributes))]
 public class SpiritStateMachine : MonoBehaviour
 {
-    [SerializeField] private Transform _playerTransform;
-    [Space]
-    [SerializeField] private CharacterAttributes _ghostAttributes;
-    [Space]
+    [Header("State Parameters")]
     [SerializeField] private SpiritAccelerationParameters _accelerationParameters;
-    [SerializeField] private SpiritIdleParameters _deccelerationParameters;
     [SerializeField] private SpiritDashParameters _dashParameters;
+    [SerializeField] private SpiritIdleParameters _deccelerationParameters;
+    
+    // Attributes
+    private CharacterAttributes _ghostAttributes;
 
-    public CharacterAttributes GhostAttributes => _ghostAttributes;
+    // Properties
     public SpiritAccelerationParameters AccelerationParameters => _accelerationParameters;
     public SpiritIdleParameters DeccelerationParameters => _deccelerationParameters;
     public SpiritDashParameters DashParameters => _dashParameters;
+
+    public CharacterAttributes GhostAttributes => _ghostAttributes;
 
     public Rigidbody2D GhostRigidbody2D { get; private set; }
     public Transform GhostTransform => transform;
     public Transform PlayerTransform => _playerTransform;
 
+    // States
     private IGhostState _state;
 
+    // Dependency Injection
+    [Inject] private IPlayerReferenceManager _referenceManager;
+    private Transform _playerTransform;
+
+    // MonoBehaviour
     private void Awake()
     {
         GhostRigidbody2D = GetComponent<Rigidbody2D>();
+        _ghostAttributes = GetComponent<CharacterAttributes>();
+        _playerTransform = _referenceManager.GetTransform();
     }
 
     private void Start()
@@ -37,6 +49,7 @@ public class SpiritStateMachine : MonoBehaviour
         _state.FixedUpdate();
     }
 
+    // State Functions
     public void SetState(IGhostState newState)
     {
         _state = newState;

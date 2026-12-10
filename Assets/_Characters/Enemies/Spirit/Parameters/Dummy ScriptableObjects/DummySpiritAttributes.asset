@@ -16,4 +16,4 @@ MonoBehaviour:
   _movementSpeed: 2
   _damage: 0
   _attackSpeed: 0
-  _attackRange: 4
+  _attackRange: 2.5
