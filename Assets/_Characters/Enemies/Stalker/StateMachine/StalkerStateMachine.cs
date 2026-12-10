@@ -1,0 +1,48 @@
+using UnityEngine;
+using Reflex.Attributes;
+
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(CharacterAttributes))]
+public class StalkerStateMachine : MonoBehaviour
+{
+    // Attributes
+    private CharacterAttributes _ghostAttributes;
+
+    // Properties
+    public CharacterAttributes GhostAttributes => _ghostAttributes;
+
+    public Rigidbody2D GhostRigidbody2D { get; private set; }
+    public Transform GhostTransform => transform;
+    public Transform PlayerTransform => _playerTransform;
+
+    // States
+    private IGhostState _state;
+
+    // Dependency Injection
+    [Inject] private IPlayerReferenceManager _referenceManager;
+    private Transform _playerTransform;
+
+    // MonoBehaviour
+    private void Awake()
+    {
+        GhostRigidbody2D = GetComponent<Rigidbody2D>();
+        _ghostAttributes = GetComponent<CharacterAttributes>();
+        _playerTransform = _referenceManager.GetTransform();
+    }
+
+    private void Start()
+    {
+        SetState(new StalkerPredictChasingState(this));
+    }
+
+    private void FixedUpdate()
+    {
+        _state.FixedUpdate();
+    }
+
+    // State Functions
+    public void SetState(IGhostState newState)
+    {
+        _state = newState;
+    }
+}
