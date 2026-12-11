@@ -5,10 +5,12 @@ public class StalkerChasingState : IGhostState
     // Context
     private readonly StalkerStateMachine _stateMachine;
 
+    // Parameters
+    private readonly StalkerChasingParameters _chasingParameters;
+
     // Attributes
     private readonly IAttribute _movementSpeed;
-    private readonly IAttribute _attackRange;
-
+    
     // Physics
     private readonly Rigidbody2D _ghostRigidbody2D;
     private readonly Transform _ghostTransform;
@@ -19,10 +21,10 @@ public class StalkerChasingState : IGhostState
     {
         // Context & Parameters
         _stateMachine = context;
-        
+        _chasingParameters = _stateMachine.ChasingParameters;
+
         // Attributes
         _movementSpeed = context.GhostAttributes.MovementSpeed;
-        _attackRange = context.GhostAttributes.AttackRange;
 
         // Physics
         _ghostRigidbody2D = context.GhostRigidbody2D;
@@ -36,26 +38,27 @@ public class StalkerChasingState : IGhostState
         Vector2 direction = GetVelocityDirection();
         _ghostRigidbody2D.linearVelocity = direction * _movementSpeed.Value;
 
-        if (CheckPlayerIsTooFar())
+        float distance = Vector3.Distance(_ghostTransform.position, _playerTransform.position);
+
+        if (CheckPlayerIsTooFar(distance))
             _stateMachine.SetState(new StalkerPredictChasingState(_stateMachine));
 
-        if (CheckPlayerIsTooClose())
+        if (CheckPlayerIsTooClose(distance))
+            // Atacar -> Correr
             _stateMachine.SetState(new StalkerRunningAwayState(_stateMachine));
     }
 
     public void ChangeState() { }
 
     // Proximity Check
-    private bool CheckPlayerIsTooClose()
+    private bool CheckPlayerIsTooFar(float distance)
     {
-        float distance = Vector3.Distance(_ghostTransform.position, _playerTransform.position);
-        return distance <= 0.2f;
+        return distance >= _chasingParameters.PlayerFarDistance;
     }
 
-    private bool CheckPlayerIsTooFar()
+    private bool CheckPlayerIsTooClose(float distance)
     {
-        float distance = Vector3.Distance(_ghostTransform.position, _playerTransform.position);
-        return distance >= (_attackRange.Value * 3f);
+        return distance <= _chasingParameters.PlayerCloseDistance;
     }
 
     // Movement Functions

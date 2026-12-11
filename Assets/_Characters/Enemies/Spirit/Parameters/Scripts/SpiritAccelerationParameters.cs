@@ -7,7 +7,7 @@ public class SpiritAccelerationParameters : ScriptableObject
 {
     [Header("Acceleration Parameters")]
     [SerializeField, Min(0f)] private float _accelerationDuration;
-
+    
     // Properties
     public float AccelerationDuration => _accelerationDuration;
 }

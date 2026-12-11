@@ -24,8 +24,6 @@ public class StalkerPredictChasingState : IGhostState
     {
         // Context & Parameters
         _stateMachine = context;
-
-        // Parameters
         _predictionParameters = _stateMachine.PredictionParameters;
 
         // Attributes

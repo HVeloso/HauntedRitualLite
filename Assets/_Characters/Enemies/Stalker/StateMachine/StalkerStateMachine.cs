@@ -7,6 +7,8 @@ public class StalkerStateMachine : MonoBehaviour
 {
     [Header("State Parameters")]
     [SerializeField] private StalkerPredictionParameters _predictionParameters;
+    [SerializeField] private StalkerChasingParameters _chasingParameters;
+    [SerializeField] private StalkerRunningAwayParameters _runningAwayParameters;
 
     // Attributes
     private CharacterAttributes _ghostAttributes;
@@ -14,6 +16,8 @@ public class StalkerStateMachine : MonoBehaviour
     // Properties
     public CharacterAttributes GhostAttributes => _ghostAttributes;
     public StalkerPredictionParameters PredictionParameters => _predictionParameters;
+    public StalkerChasingParameters ChasingParameters => _chasingParameters;
+    public StalkerRunningAwayParameters RunningAwayParameters => _runningAwayParameters;
 
 
     public Rigidbody2D GhostRigidbody2D { get; private set; }

@@ -521,14 +521,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dummy_Stalker_Prefab
       objectReference: {fileID: 0}
-    - target: {fileID: 7826467477139073697, guid: 5486516045d52364fa8497041aef38ae, type: 3}
-      propertyPath: m_Color.a
-      value: 0.0627451
-      objectReference: {fileID: 0}
-    - target: {fileID: 7826467477139073697, guid: 5486516045d52364fa8497041aef38ae, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8794956445867495940, guid: 5486516045d52364fa8497041aef38ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4

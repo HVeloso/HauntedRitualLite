@@ -6,6 +6,9 @@ public class StalkerRunningAwayState : IGhostState
     // Context
     private readonly StalkerStateMachine _stateMachine;
 
+    // Parameters
+    private readonly StalkerRunningAwayParameters _runningAwayParameters;
+
     // Attributes
     private readonly IAttribute _movementSpeed;
     private readonly Coroutine _runningAwayCoroutine;
@@ -20,6 +23,7 @@ public class StalkerRunningAwayState : IGhostState
     {
         // Context & Parameters
         _stateMachine = context;
+        _runningAwayParameters = _stateMachine.RunningAwayParameters;
 
         // Attributes
         _movementSpeed = context.GhostAttributes.MovementSpeed;
@@ -53,10 +57,11 @@ public class StalkerRunningAwayState : IGhostState
     private IEnumerator RunningAway()
     {
         Vector2 direction = GetRunningAwayDirection();
-        _ghostRigidbody2D.linearVelocity = direction * (_movementSpeed.Value * 3.5f);
+        float totalSpeed = _movementSpeed.Value * _runningAwayParameters.AdditionalSpeed;
 
-        yield return new WaitForSeconds(1.5f);
+        _ghostRigidbody2D.linearVelocity = direction * totalSpeed;
 
+        yield return new WaitForSeconds(_runningAwayParameters.RunningDuration);
         ChangeState();
     }
 }
