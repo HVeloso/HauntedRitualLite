@@ -47,7 +47,7 @@ public class StalkerRunningAwayState : IGhostState
     }
 
     // Movement Functions
-    private Vector2 GetRunningAwayDirection()
+    private Vector2 GetRunningAwayDirection() 
     {
         Vector2 direction = _ghostTransform.position - _playerTransform.position;
         return direction.normalized;

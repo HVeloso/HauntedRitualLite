@@ -83,3 +83,4 @@ public class StalkerPredictChasingState : IGhostState
         return direction.normalized;
     }
 }
+;

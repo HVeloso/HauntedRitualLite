@@ -7,6 +7,7 @@ public class StalkerChasingState : IGhostState
 
     // Parameters
     private readonly StalkerChasingParameters _chasingParameters;
+    private readonly StalkerDashParameters _dashParameters;
 
     // Attributes
     private readonly IAttribute _movementSpeed;
@@ -22,6 +23,7 @@ public class StalkerChasingState : IGhostState
         // Context & Parameters
         _stateMachine = context;
         _chasingParameters = _stateMachine.ChasingParameters;
+        _dashParameters = _stateMachine.DashParameters;
 
         // Attributes
         _movementSpeed = context.GhostAttributes.MovementSpeed;
@@ -45,7 +47,7 @@ public class StalkerChasingState : IGhostState
 
         if (CheckPlayerIsTooClose(distance))
             // Atacar -> Correr
-            _stateMachine.SetState(new StalkerRunningAwayState(_stateMachine));
+            _stateMachine.SetState(new StalkerDashState(_stateMachine));
     }
 
     public void ChangeState() { }
@@ -58,7 +60,7 @@ public class StalkerChasingState : IGhostState
 
     private bool CheckPlayerIsTooClose(float distance)
     {
-        return distance <= _chasingParameters.PlayerCloseDistance;
+        return distance <= _dashParameters.RangeToDash;
     }
 
     // Movement Functions
