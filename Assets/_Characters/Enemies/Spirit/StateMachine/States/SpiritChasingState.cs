@@ -7,10 +7,10 @@ public class SpiritChasingState : IGhostState
 
     // Parameters
     private readonly SpiritAccelerationParameters _accelerationParameters;
+    private readonly SpiritDashParameters _dashParameters;
 
     // Attributes
     private readonly IAttribute _movementSpeed;
-    private readonly IAttribute _attackRange;
 
     // Physics
     private readonly Rigidbody2D _ghostRigidbody2D;
@@ -26,10 +26,10 @@ public class SpiritChasingState : IGhostState
         // Context & Parameters
         _stateMachine = context;
         _accelerationParameters = context.AccelerationParameters;
+        _dashParameters = context.DashParameters;
 
         // Attributes
         _movementSpeed = context.GhostAttributes.MovementSpeed;
-        _attackRange = context.GhostAttributes.AttackRange;
 
         // Physics
         _ghostRigidbody2D = context.GhostRigidbody2D;
@@ -49,7 +49,7 @@ public class SpiritChasingState : IGhostState
         Vector2 direction = GetVelocityDirection();
         _ghostRigidbody2D.linearVelocity = _velocityTool.GetUpdatedVelocity(direction);
 
-        if (CheckPlayerProximity(_attackRange.Value))
+        if (CheckPlayerProximity(_dashParameters.RangeToDash))
             ChangeState();
     }
 
