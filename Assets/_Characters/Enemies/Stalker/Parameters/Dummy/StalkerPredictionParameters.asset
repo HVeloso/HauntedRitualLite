@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97021cab059daba489626ddbd5b91b76, type: 3}
   m_Name: StalkerPredictionParameters
   m_EditorClassIdentifier: 
-  _additionalSpeed: 1.5
-  _predictionRange: 4
-  _predictionProximity: 0.75
+  _additionalSpeed: 5
+  _predictionRange: 10
+  _predictionProximity: 0.7
   _playerProximity: 2

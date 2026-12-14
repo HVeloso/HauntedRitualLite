@@ -521,6 +521,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dummy_Stalker_Prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 8131517186025921472, guid: 5486516045d52364fa8497041aef38ae, type: 3}
+      propertyPath: _dashParameters
+      value: 
+      objectReference: {fileID: 11400000, guid: 6283252866d51e843bfc2bdc06d3fa1f, type: 2}
     - target: {fileID: 8794956445867495940, guid: 5486516045d52364fa8497041aef38ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4

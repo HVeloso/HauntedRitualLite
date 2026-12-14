@@ -2,43 +2,33 @@ using UnityEngine;
 
 public class SpiritChasingState : IGhostState
 {
+    // Parameters
+    // ESSA PARTE AQUI !!!!!!!!
+    private readonly SpiritDashParameters _dashParameters;
+
     // Context
     private readonly SpiritStateMachine _stateMachine;
 
-    // Parameters
-    private readonly SpiritAccelerationParameters _accelerationParameters;
-    private readonly SpiritDashParameters _dashParameters;
-
-    // Attributes
-    private readonly IAttribute _movementSpeed;
-
-    // Physics
-    private readonly Rigidbody2D _ghostRigidbody2D;
-    private readonly Transform _ghostTransform;
-    private readonly Transform _playerTransform;
-
     // Composition
     private readonly VariableVelocityTool _velocityTool;
+    private readonly GhostPhysicsHandler _physicHandler;
 
     // Initialization
     public SpiritChasingState(SpiritStateMachine context)
     {
-        // Context & Parameters
-        _stateMachine = context;
-        _accelerationParameters = context.AccelerationParameters;
+        // Parameters
+        // ESSA PARTE AQUI !!!!!!!!
         _dashParameters = context.DashParameters;
+        
+        // Context
+        _stateMachine = context;
+        
+        // Composition - Physics
+        _physicHandler = context.PhysicsHandler;
 
-        // Attributes
-        _movementSpeed = context.GhostAttributes.MovementSpeed;
-
-        // Physics
-        _ghostRigidbody2D = context.GhostRigidbody2D;
-        _ghostTransform = context.GhostTransform;
-        _playerTransform = context.PlayerTransform;
-
-        // Composition
-        _velocityTool = new(_movementSpeed, 0f);
-        _velocityTool.SetAccelerationRate(_accelerationParameters.AccelerationDuration);
+        // Composition - Velocity
+        _velocityTool = new(context.GhostAttributes.MovementSpeed, 0f);
+        _velocityTool.SetAccelerationRate(context.AccelerationParameters.AccelerationDuration);
     }
 
     // Interface Functions
@@ -46,29 +36,17 @@ public class SpiritChasingState : IGhostState
     {
         _velocityTool.UpdateSpeed();
 
-        Vector2 direction = GetVelocityDirection();
-        _ghostRigidbody2D.linearVelocity = _velocityTool.GetUpdatedVelocity(direction);
+        Vector2 direction = _physicHandler.DirectionToPlayer();
+        _physicHandler.SetVelocity(_velocityTool.GetVelocity(direction));
 
-        if (CheckPlayerProximity(_dashParameters.RangeToDash))
+        // ESSA PARTE AQUI !!!!!!!!
+        if (_physicHandler.IsDistanceLowerThan(_dashParameters.RangeToDash))
             ChangeState();
     }
 
     public void ChangeState()
     {
+        // ESSA PARTE AQUI !!!!!!!!
         _stateMachine.SetState(new SpiritDashState(_stateMachine));
-    }
-
-    // Proximity Check
-    private bool CheckPlayerProximity(float range)
-    {
-        float distance = Vector3.Distance(_ghostTransform.position, _playerTransform.position);
-        return distance <= range;
-    }
-
-    // Movement Functions
-    private Vector2 GetVelocityDirection()
-    {
-        Vector2 direction = _playerTransform.position - _ghostTransform.position;
-        return direction.normalized;
     }
 }

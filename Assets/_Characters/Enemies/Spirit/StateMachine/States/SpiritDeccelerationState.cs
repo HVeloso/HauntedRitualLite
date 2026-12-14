@@ -60,7 +60,7 @@ public class SpiritDeccelerationState : IGhostState
     {
         while (_velocityTool.CurrentSpeed > 0f)
         {
-            _ghostRigidbody2D.linearVelocity = _velocityTool.GetUpdatedVelocity(_lastMovementDirection);
+            _ghostRigidbody2D.linearVelocity = _velocityTool.GetVelocity(_lastMovementDirection);
             _velocityTool.UpdateSpeed();
             yield return null;
         }

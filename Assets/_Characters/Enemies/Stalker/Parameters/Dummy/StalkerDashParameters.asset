@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf2921d1d4281b44a983a9a85716e1fc, type: 3}
   m_Name: StalkerDashParameters
   m_EditorClassIdentifier: 
-  _prepareTime: 0
-  _rangeToDash: 0
-  _dashDuration: 0
-  _dashSpeed: 0
-  _dashLenght: 0
+  _prepareTime: 0.7
+  _rangeToDash: 2
+  _dashDuration: 0.3
+  _dashSpeed: 6
+  _dashLenght: 1.8000001

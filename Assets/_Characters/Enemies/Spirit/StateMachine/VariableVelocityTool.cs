@@ -17,13 +17,19 @@ public class VariableVelocityTool
     }
 
     // Velocity Functions
+    /// <summary>
+    /// Use on Update or FixedUpdate.
+    /// </summary>
     public void UpdateSpeed()
     {
         CurrentSpeed += Time.deltaTime * AccelerationRate;
         CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0f, _movementSpeed.Value);
     }
 
-    public Vector2 GetUpdatedVelocity(Vector2 velocityDirection)
+    /// <summary>
+    /// Multiplies direction times current speed.
+    /// </summary>
+    public Vector2 GetVelocity(Vector2 velocityDirection)
     {
         return velocityDirection * CurrentSpeed;
     }
@@ -31,7 +37,6 @@ public class VariableVelocityTool
     public void SetAccelerationRate(float duration, bool isDecceleration = false)
     {
         AccelerationRate = _movementSpeed.Value / duration;
-        
         if (isDecceleration) AccelerationRate *= -1;
     }
 }

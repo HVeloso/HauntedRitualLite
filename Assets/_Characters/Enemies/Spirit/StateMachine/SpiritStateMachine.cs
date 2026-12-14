@@ -20,6 +20,7 @@ public class SpiritStateMachine : MonoBehaviour
 
     public CharacterAttributes GhostAttributes => _ghostAttributes;
 
+    public GhostPhysicsHandler PhysicsHandler { get; private set; }
     public Rigidbody2D GhostRigidbody2D { get; private set; }
     public Transform GhostTransform => transform;
     public Transform PlayerTransform => _playerTransform;
@@ -37,6 +38,8 @@ public class SpiritStateMachine : MonoBehaviour
         GhostRigidbody2D = GetComponent<Rigidbody2D>();
         _ghostAttributes = GetComponent<CharacterAttributes>();
         _playerTransform = _referenceManager.GetTransform();
+
+        PhysicsHandler = new(GhostRigidbody2D, _playerTransform);
     }
 
     private void Start()

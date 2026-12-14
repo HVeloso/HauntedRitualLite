@@ -26,6 +26,8 @@ public class StalkerStateMachine : MonoBehaviour
     public Transform GhostTransform => transform;
     public Transform PlayerTransform => _playerTransform;
 
+    public GhostPhysicsHandler PhysicsHandler { get; private set; }
+
     // States
     private IGhostState _state;
 
@@ -39,6 +41,8 @@ public class StalkerStateMachine : MonoBehaviour
         GhostRigidbody2D = GetComponent<Rigidbody2D>();
         _ghostAttributes = GetComponent<CharacterAttributes>();
         _playerTransform = _referenceManager.GetTransform();
+
+        PhysicsHandler = new(GhostRigidbody2D, _playerTransform);
     }
 
     private void Start()
