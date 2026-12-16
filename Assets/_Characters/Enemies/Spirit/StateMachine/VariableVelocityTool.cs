@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class VariableVelocityTool
 {
+    // Consts
+    private const float MINIMUM_ACCELERATION_DURATION = 0.001f;
+
     // Attributes
     private readonly IAttribute _movementSpeed;
 
@@ -34,8 +37,9 @@ public class VariableVelocityTool
         return velocityDirection * CurrentSpeed;
     }
 
-    public void SetAccelerationRate(float duration, bool isDecceleration = false)
+    public void SetAccelerationRate(float duration = MINIMUM_ACCELERATION_DURATION, bool isDecceleration = false)
     {
+        duration = Mathf.Max(duration, MINIMUM_ACCELERATION_DURATION);
         AccelerationRate = _movementSpeed.Value / duration;
         if (isDecceleration) AccelerationRate *= -1;
     }

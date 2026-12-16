@@ -525,6 +525,10 @@ PrefabInstance:
       propertyPath: _dashParameters
       value: 
       objectReference: {fileID: 11400000, guid: 6283252866d51e843bfc2bdc06d3fa1f, type: 2}
+    - target: {fileID: 8131517186025921472, guid: 5486516045d52364fa8497041aef38ae, type: 3}
+      propertyPath: _accelerationParameters
+      value: 
+      objectReference: {fileID: 11400000, guid: 13513edb86ddc504184f8ec0bf08086a, type: 2}
     - target: {fileID: 8794956445867495940, guid: 5486516045d52364fa8497041aef38ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4

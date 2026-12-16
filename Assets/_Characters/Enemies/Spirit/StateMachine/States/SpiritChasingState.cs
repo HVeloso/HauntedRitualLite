@@ -7,6 +7,7 @@ public class SpiritChasingState : IGhostState
     private readonly SpiritDashParameters _dashParameters;
 
     // Context
+    // ESSA PARTE AQUI !!!!!!!!
     private readonly SpiritStateMachine _stateMachine;
 
     // Composition
@@ -19,10 +20,10 @@ public class SpiritChasingState : IGhostState
         // Parameters
         // ESSA PARTE AQUI !!!!!!!!
         _dashParameters = context.DashParameters;
-        
+
         // Context
         _stateMachine = context;
-        
+
         // Composition - Physics
         _physicHandler = context.PhysicsHandler;
 
@@ -39,14 +40,13 @@ public class SpiritChasingState : IGhostState
         Vector2 direction = _physicHandler.DirectionToPlayer();
         _physicHandler.SetVelocity(_velocityTool.GetVelocity(direction));
 
-        // ESSA PARTE AQUI !!!!!!!!
-        if (_physicHandler.IsDistanceLowerThan(_dashParameters.RangeToDash))
-            ChangeState();
+        ChangeState();
     }
 
     public void ChangeState()
     {
         // ESSA PARTE AQUI !!!!!!!!
+        if (_physicHandler.IsDistanceLowerThan(_dashParameters.RangeToDash))
         _stateMachine.SetState(new SpiritDashState(_stateMachine));
     }
 }

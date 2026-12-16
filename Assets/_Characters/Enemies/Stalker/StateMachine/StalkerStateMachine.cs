@@ -6,6 +6,7 @@ using Reflex.Attributes;
 public class StalkerStateMachine : MonoBehaviour
 {
     [Header("State Parameters")]
+    [SerializeField] private SpiritAccelerationParameters _accelerationParameters;
     [SerializeField] private StalkerPredictionParameters _predictionParameters;
     [SerializeField] private StalkerChasingParameters _chasingParameters;
     [SerializeField] private StalkerDashParameters _dashParameters;
@@ -20,7 +21,7 @@ public class StalkerStateMachine : MonoBehaviour
     public StalkerChasingParameters ChasingParameters => _chasingParameters;
     public StalkerDashParameters DashParameters => _dashParameters;
     public StalkerRunningAwayParameters RunningAwayParameters => _runningAwayParameters;
-
+    public SpiritAccelerationParameters AccelerationParameters => _accelerationParameters;
 
     public Rigidbody2D GhostRigidbody2D { get; private set; }
     public Transform GhostTransform => transform;
